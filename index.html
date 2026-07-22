@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Потрать деньги Илона Маска</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #0a0a0a;
+      color: #fff;
+      min-height: 100vh;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1a1a2e, #16213e);
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 2px solid #00d4ff33;
+      box-shadow: 0 4px 30px #00d4ff22;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 1.4rem;
+      font-weight: 700;
+    }
+
+    .logo span { font-size: 2rem; }
+
+    .balance-box {
+      background: linear-gradient(135deg, #00d4ff22, #7b2fff22);
+      border: 1px solid #00d4ff55;
+      border-radius: 12px;
+      padding: 10px 24px;
+      text-align: right;
+    }
+
+    .balance-label { font-size: 0.75rem; color: #aaa; }
+
+    .balance-amount {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: #00d4ff;
+      letter-spacing: 1px;
+    }
+
+    .balance-amount.shake {
+      animation: shake 0.4s ease;
+    }
+
+    @keyframes shake {
+      0%,100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+
+    .subtitle {
+      text-align: center;
+      padding: 40px 20px 10px;
+      font-size: 2rem;
+      font-weight: 800;
+      background: linear-gradient(90deg, #00d4ff, #7b2fff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .spent-bar-wrap {
+      max-width: 600px;
+      margin: 10px auto 30px;
+      padding: 0 20px;
+    }
+
+    .spent-info {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: #aaa;
+      margin-bottom: 6px;
+    }
+
+    .bar-bg {
+      background: #222;
+      border-radius: 99px;
+      height: 10px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #00d4ff, #7b2fff);
+      border-radius: 99px;
+      transition: width 0.5s ease;
+      width: 0%;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 24px;
+      padding: 20px 40px 60px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: linear-gradient(145deg, #111827, #1f2937);
+      border: 1px solid #ffffff11;
+      border-radius: 20px;
+      overflow: hidden;
+      transition: transform 0.3s, box-shadow 0.3s;
+      position: relative;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 40px #00d4ff33;
+    }
+
+    .card-emoji {
+      font-size: 5rem;
+      text-align: center;
+      padding: 30px 20px 10px;
+      display: block;
+    }
+
+    .card-body { padding: 0 20px 20px; }
+
+    .card-name {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .card-desc {
+      font-size: 0.82rem;
+      color: #9ca3af;
+      margin-bottom: 14px;
+      line-height: 1.5;
+    }
+
+    .card-price {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #00d4ff;
+      margin-bottom: 14px;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .qty-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .qty-btn {
+      background: #374151;
+      border: none;
+      color: #fff;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .qty-btn:hover { background: #4b5563; }
+
+    .qty-num {
+      min-width: 24px;
+      text-align: center;
+      font-weight: 700;
+    }
+
+    .buy-btn {
+      background: linear-gradient(135deg, #00d4ff, #7b2fff);
+      border: none;
+      color: #fff;
+      padding: 8px 18px;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: opacity 0.2s, transform 0.1s;
+    }
+
+    .buy-btn:hover { opacity: 0.85; }
+    .buy-btn:active { transform: scale(0.95); }
+
+    .buy-btn:disabled {
+      background: #374151;
+      cursor: not-allowed;
+      opacity: 0.5;
+    }
+
+    .badge {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background: #7b2fff;
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 99px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: linear-gradient(135deg, #00d4ff, #7b2fff);
+      color: #fff;
+      padding: 14px 24px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.3s;
+      z-index: 999;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .broke {
+      text-align: center;
+      padding: 60px 20px;
+      font-size: 1.5rem;
+      color: #ef4444;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <span>🚀</span>
+    <div>
+      <div>SpendMusk.com</div>
+      <div style="font-size:0.7rem;color:#aaa;font-weight:400">Трать как Илон</div>
+    </div>
+  </div>
+  <div class="balance-box">
+    <div class="balance-label">💰 Баланс Илона</div>
+    <div class="balance-amount" id="balance">$1,000,000,000,000</div>
+  </div>
+</header>
+
+<div class="subtitle">💸 Потрать $1 Триллион Илона Маска</div>
+
+<div class="spent-bar-wrap">
+  <div class="spent-info">
+    <span>Потрачено: <span id="spent-label">$0</span></span>
+    <span id="pct-label">0%</span>
+  </div>
+  <div class="bar-bg"><div class="bar-fill" id="bar-fill"></div></div>
+</div>
+
+<div class="grid" id="grid"></div>
+<div class="broke" id="broke">💀 Илон разорён! Поздравляем!</div>
+<div class="toast" id="toast"></div>
+
+<script>
+  const TOTAL = 1_000_000_000_000;
+  let balance = TOTAL;
+
+  const items = [
+    { emoji:"🚀", name:"Ракета SpaceX Falcon 9", desc:"Запусти что-нибудь на орбиту", price:67_000_000, badge:"Космос" },
+    { emoji:"🛸", name:"Starship (полный)", desc:"Самая большая ракета в истории", price:3_000_000_000, badge:"Мега" },
+    { emoji:"🏝️", name:"Частный остров", desc:"Тропический рай только для тебя", price:85_000_000 },
+    { emoji:"🛥️", name:"Суперяхта 100м", desc:"Плыви куда хочешь в роскоши", price:300_000_000 },
+    { emoji:"🏟️", name:"Стадион NFL", desc:"Твой личный стадион на 80 000 мест", price:1_500_000_000, badge:"Эпик" },
+    { emoji:"🎰", name:"Казино в Лас-Вегасе", desc:"Дом всегда в выигрыше — теперь ты дом", price:2_000_000_000 },
+    { emoji:"🏰", name:"Замок в Европе", desc:"Средневековый замок с историей", price:50_000_000 },
+    { emoji:"🛩️", name:"Частный Boeing 747", desc:"Летай как миллиардер", price:400_000_000 },
+    { emoji:"🌆", name:"Небоскрёб в Нью-Йорке", desc:"Твоё имя на горизонте Манхэттена", price:1_200_000_000, badge:"Статус" },
+    { emoji:"🎬", name:"Голливудская студия", desc:"Снимай блокбастеры сам", price:800_000_000 },
+    { emoji:"⚽", name:"Футбольный клуб", desc:"Купи ФК и стань президентом", price:4_000_000_000, badge:"Топ" },
+    { emoji:"🌍", name:"Спутниковая сеть Starlink", desc:"Интернет для всей планеты", price:10_000_000_000, badge:"Планета" },
+    { emoji:"🏥", name:"Частная больница", desc:"Лучшая медицина только для тебя", price:500_000_000 },
+    { emoji:"🎡", name:"Парк развлечений", desc:"Свой Диснейленд — почему нет?", price:3_500_000_000 },
+    { emoji:"🌕", name:"Лунная миссия", desc:"Отправь себя на Луну", price:20_000_000_000, badge:"🌕 Луна" },
+    { emoji:"🍔", name:"Бургер", desc:"Просто бургер. Даже Илон ест", price:15 },
+    { emoji:"☕", name:"Кофе в Starbucks", desc:"Латте с именем «Илон»", price:7 },
+    { emoji:"🚗", name:"Tesla Model S Plaid", desc:"0-100 за 2.1 сек. Классика.", price:130_000 },
+    { emoji:"🤖", name:"Робот Tesla Optimus", desc:"Личный робот-помощник", price:20_000 },
+    { emoji:"🏠", name:"Дом в Беверли-Хиллз", desc:"Соседи — звёзды Голливуда", price:25_000_000 },
+  ];
+
+  const counts = new Array(items.length).fill(0);
+
+  function fmt(n) {
+    if (n >= 1e12) return `$${(n/1e12).toFixed(3)}T`;
+    if (n >= 1e9) return `$${(n/1e9).toFixed(2)}B`;
+    if (n >= 1e6) return `$${(n/1e6).toFixed(2)}M`;
+    return `$${n.toLocaleString('ru-RU')}`;
+  }
+
+  function updateBalance() {
+    const el = document.getElementById('balance');
+    el.textContent = fmt(balance);
+    el.classList.remove('shake');
+    void el.offsetWidth;
+    el.classList.add('shake');
+
+    const spent = TOTAL - balance;
+    const pct = Math.min((spent / TOTAL) * 100, 100);
+    document.getElementById('bar-fill').style.width = pct + '%';
+    document.getElementById('spent-label').textContent = fmt(spent);
+    document.getElementById('pct-label').textContent = pct.toFixed(6) + '%';
+
+    if (balance <= 0) {
+      document.getElementById('broke').style.display = 'block';
+    }
+
+    document.querySelectorAll('.buy-btn').forEach((btn, i) => {
+      btn.disabled = balance < items[i].price;
+    });
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2200);
+  }
+
+  function buy(i) {
+    const item = items[i];
+    const qty = counts[i];
+    const total = item.price * qty;
+    if (total > balance) return;
+    balance -= total;
+    counts[i] = 0;
+    document.getElementById(`qty-${i}`).textContent = 0;
+    updateBalance();
+    showToast(`✅ Куплено: ${qty}x ${item.name} за ${fmt(total)}`);
+  }
+
+  function changeQty(i, delta) {
+    counts[i] = Math.max(0, counts[i] + delta);
+    document.getElementById(`qty-${i}`).textContent = counts[i];
+    const btn = document.getElementById(`buy-${i}`);
+    btn.disabled = counts[i] === 0 || balance < items[i].price * counts[i];
+  }
+
+  const grid = document.getElementById('grid');
+  items.forEach((item, i) => {
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.innerHTML = `
+      ${item.badge ? `<div class="badge">${item.badge}</div>` : ''}
+      <span class="card-emoji">${item.emoji}</span>
+      <div class="card-body">
+        <div class="card-name">${item.name}</div>
+        <div class="card-desc">${item.desc}</div>
+        <div class="card-price">${fmt(item.price)}</div>
+        <div class="card-footer">
+          <div class="qty-box">
+            <button class="qty-btn" onclick="changeQty(${i},-1)">−</button>
+            <span class="qty-num" id="qty-${i}">0</span>
+            <button class="qty-btn" onclick="changeQty(${i},1)">+</button>
+          </div>
+          <button class="buy-btn" id="buy-${i}" onclick="buy(${i})" disabled>Купить</button>
+        </div>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+</script>
+</body>
+</html>
